@@ -1229,7 +1229,7 @@ image-slot[src^="stock/"]:not([data-filled]:not([data-credit]))::before{content:
     <div class="texto">
       <a class="selo surge js-google" style="--d:200ms" href="https://www.google.com/maps/search/?api=1&query=Floricultura+Florisa+Jaragu%C3%A1+do+Sul" target="_blank" rel="noopener">
         <span class="rostos" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-dup="p-amor.webp" alt="" width="28" height="28"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-dup="f-campo.webp" alt="" width="28" height="28"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-dup="p-orquidea.webp" alt="" width="28" height="28"></span>
-        <span class="estrelas" aria-hidden="true">★★★★★</span><span class="num js-nota-frase">4,8 no Google · 946 avaliações</span></a>
+        <span class="estrelas" aria-hidden="true">★★★★★</span><span class="num js-nota-frase">4,8 no Google · 959 avaliações</span></a>
       <h1 id="titulo" class="palavras">Flores para cada momento, entregues em <em>Jaraguá do Sul</em></h1>
       <p class="sub surge" style="--d:450ms">Buquês, orquídeas, cestas de café da manhã e coroas. Desde 1990 no mesmo balcão da Vila Lalau, com entrega na cidade.</p>
       <div class="acoes surge js-acoes-hero" style="--d:550ms">
@@ -1275,6 +1275,11 @@ image-slot[src^="stock/"]:not([data-filled]:not([data-credit]))::before{content:
     </div>
   </div>
 </section>
+<script>
+/* A seção de Natal some sozinha em 26/12/2026 (horário de Jaraguá do Sul) */
+window.NATAL_FIM = Date.now() >= Date.parse("2026-12-26T00:00:00-03:00");
+if (window.NATAL_FIM) Array.prototype.forEach.call(document.querySelectorAll('#natal, .secoes li:has(a[href="#natal"]), .nav-painel a[href="#natal"]'), function (e) { e.remove(); });
+</script>
 
 <!-- MAIS COMPRADOS (exemplo: ids em MAIS_COMPRADOS) -->
 <section class="bloco loja" id="mais-comprados" aria-labelledby="t-mais">
@@ -1527,7 +1532,7 @@ image-slot[src^="stock/"]:not([data-filled]:not([data-credit]))::before{content:
       <div class="centro">
         <span class="aspas" aria-hidden="true">“</span>
         <h2 id="t-aval" class="palavras">Avaliações no <em>Google</em></h2>
-        <p class="grande"><b class="num js-nota">4,8</b><span class="estrelas" aria-hidden="true">★★★★★</span><span class="num js-aval">946 avaliações no Google</span></p>
+        <p class="grande"><b class="num js-nota">4,8</b><span class="estrelas" aria-hidden="true">★★★★★</span><span class="num js-aval">959 avaliações no Google</span></p>
         <a class="acao js-google" href="https://www.google.com/maps/search/?api=1&query=Floricultura+Florisa+Jaragu%C3%A1+do+Sul" target="_blank" rel="noopener" data-evento="ver_avaliacoes">Ler as avaliações no Google</a>
       </div>
       <div hidden class="elogio e1 surge"><p>Atendimento atencioso e rápido.</p><span>O elogio que mais se repete</span><span class="mini"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-dup="p-amor.webp" alt="" width="640" height="800" loading="lazy"></span></div>
@@ -1636,7 +1641,7 @@ var CONFIG = {
   facebook: "https://www.facebook.com/floresflorisa",
   google: "https://www.google.com/maps/search/?api=1&query=Floricultura+Florisa+Jaragu%C3%A1+do+Sul",
   fuso: "America/Sao_Paulo",
-  nota: { valor: 4.8, avaliacoes: 946 }
+  nota: { valor: 4.8, avaliacoes: 959 }
 };
 var MENSAGENS = {
   geral: "Olá! Vim pelo site da Florisa e queria ver opções de flores.",
@@ -2005,6 +2010,7 @@ var PRODUTOS = [
   { id: "fm03", nome: "Flores do campo coloridas", preco: 185, agora: "130115?id=1105903", cat: "aniversario", img: "f-campo.webp", desc: "Buquê de flores do campo em cores variadas." },
   { id: "fm08", nome: "Rosas e flores mistas", preco: 290, agora: "130115?id=1110663", cat: "aniversario", img: "f-fm08.webp", selo: "Embalagem kraft", desc: "Rosas com flores mistas em embalagem kraft." }
 ];
+if (window.NATAL_FIM) PRODUTOS = PRODUTOS.filter(function (p) { return p.cat !== "natal"; });
 var VITRINE = ["rn03", "ri02", "ri04", "ri07", "ri08", "fm03", "ri05", "lindt75"]; // amostra da seção Catálogo
 var EXTRAS = [
   { id: "bombom", nome: "Caixa de bombons", preco: 35, ic: "i-presente" },
