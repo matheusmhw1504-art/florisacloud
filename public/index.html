@@ -432,9 +432,9 @@ p{margin:0;text-wrap:pretty}
 .coroas{padding:0}
 .coroas::before{display:none}
 .coroas .topo-c{position:relative;min-height:clamp(460px,50vw,560px);display:flex;align-items:center;isolation:isolate}
-.coroas .topo-c > img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2;filter:saturate(.85)}
-.coroas .topo-c::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg, var(--mata) 0%, var(--mata) 38%, rgba(63,74,46,.55) 55%, rgba(63,74,46,0) 80%)}
+.coroas .topo-c > img{position:absolute;right:clamp(1rem,4vw,3.5rem);top:50%;translate:0 -50%;width:min(44%,520px);height:auto;z-index:-1;filter:drop-shadow(0 22px 28px rgba(20,26,12,.38))}
 .coroas .texto-c{padding:clamp(2.5rem,5vw,4rem) clamp(1.25rem,4vw,3.5rem);max-width:34rem}
+@media (min-width:641px) and (max-width:1100px){.coroas .texto-c{max-width:55%}.coroas .topo-c > img{width:40%;right:1.25rem}}
 .coroas h2{color:var(--creme);font-size:clamp(2.1rem,1.5rem + 2.4vw,3.4rem)}
 .checks{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.75rem;color:var(--creme);font-size:var(--t-s)}
 .checks li{display:flex;align-items:flex-start;gap:.7rem}
@@ -449,10 +449,9 @@ p{margin:0;text-wrap:pretty}
 .motivos h3{color:var(--creme);font-size:1.5rem;margin-top:1rem}
 .motivos p{color:var(--texto-claro);font-size:var(--t-s);margin-top:.4rem;max-width:22rem}
 @media (max-width:640px){
-  .coroas .topo-c{display:block;min-height:0}
-  .coroas .topo-c > img{position:relative;width:100%;height:auto;aspect-ratio:4/3;object-position:50% 30%}
-  .coroas .topo-c::before{top:auto;height:calc(100% - (100vw - 2rem) * .75 + 90px);background:linear-gradient(to bottom, rgba(63,74,46,0), var(--mata) 90px)}
-  .coroas .texto-c{margin-top:-60px;position:relative}
+  .coroas .topo-c{display:block;min-height:0;padding-top:1.75rem}
+  .coroas .topo-c > img{position:relative;right:auto;top:auto;translate:none;display:block;width:min(84%,340px);margin:0 auto}
+  .coroas .texto-c{padding-top:1.5rem}
 }
 
 /* Avaliações: cartões espalhados em volta da nota */
@@ -597,7 +596,7 @@ p{margin:0;text-wrap:pretty}
     .painel{animation:cresce linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
     @keyframes cresce{from{scale:.92;border-radius:48px}to{scale:1}}
     .coroas .topo-c > img{animation:abre linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
-    @keyframes abre{from{clip-path:inset(0 0 0 60%);scale:1.2}to{clip-path:inset(0 0 0 0);scale:1}}
+    @keyframes abre{from{scale:.86;rotate:-5deg}to{scale:1;rotate:0deg}}
     .ocasiao .bola img{animation:gira linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
     @keyframes gira{from{rotate:-10deg;scale:1.2}to{rotate:10deg;scale:1.2}}
     .historia .corpo::before{animation:respira linear both;animation-timeline:view()}
@@ -1507,7 +1506,7 @@ if (window.NATAL_FIM) Array.prototype.forEach.call(document.querySelectorAll('#n
 <section class="wrap" id="coroas" aria-labelledby="t-coroas">
   <div class="painel coroas">
     <div class="topo-c">
-      <img src="img/p-coroa.webp" alt="Coroa de flores brancas com crisântemos e lisiantos" width="640" height="800" loading="lazy" decoding="async">
+      <img src="fotos/coroa-recorte.webp" alt="Arranjo redondo de flores brancas para homenagem, com crisântemos e lisiantos" width="1000" height="1000" loading="lazy" decoding="async">
       <div class="texto-c">
         <h2 id="t-coroas" class="palavras">Coroas e homenagens, entregues com <em>cuidado</em></h2>
         <ul class="checks surge">
