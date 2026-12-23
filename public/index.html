@@ -45,7 +45,7 @@
   "areaServed": ["Jaraguá do Sul", "Guaramirim", "Schroeder", "Corupá", "Massaranduba"],
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "18:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:30", "closes": "12:00" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00" }
   ],
   "paymentAccepted": "Dinheiro, Pix, Cartão de crédito",
   "hasOfferCatalog": { "@type": "OfferCatalog", "name": "Catálogo online", "url": "https://app.agoramenu.com.br/floricultura_florisa" },
@@ -1578,7 +1578,7 @@ if (window.NATAL_FIM) Array.prototype.forEach.call(document.querySelectorAll('#n
         <h3>Horário</h3>
         <dl class="horas num js-horas">
           <dt>Seg a sex</dt><dd>7h30 às 18h</dd>
-          <dt>Sábado</dt><dd>7h30 às 12h</dd>
+          <dt>Sábado</dt><dd>8h às 12h</dd>
           <dt>Domingo</dt><dd>Fechado</dd>
         </dl>
         <p class="status num js-status" aria-live="polite">Aberto de segunda a sábado</p>
@@ -1650,7 +1650,9 @@ var MENSAGENS = {
   coroa: "Olá! Vim pelo site. Preciso de uma coroa de flores. Pode me ajudar?"
 };
 
-var HORARIOS = { 0: null, 1: ["07:30","18:00"], 2: ["07:30","18:00"], 3: ["07:30","18:00"], 4: ["07:30","18:00"], 5: ["07:30","18:00"], 6: ["07:30","12:00"] };
+var HORARIOS = { 0: null, 1: ["07:30","18:00"], 2: ["07:30","18:00"], 3: ["07:30","18:00"], 4: ["07:30","18:00"], 5: ["07:30","18:00"], 6: ["08:00","12:00"] };
+// Dias fechados (ano-mês-dia). 25 e 26/12: perfil da loja no Google em 23/12/2026.
+var FECHADO = ["2026-12-25", "2026-12-26", "2027-01-01"];
 
 var MAIS_COMPRADOS = ["rn21", "cesta3", "fm09", "fm08"];
 
@@ -1837,11 +1839,15 @@ var PAGAMENTO = API; // compatibilidade com versões anteriores
       .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
     return { dia: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), min: (+p.hour % 24) * 60 + +p.minute };
   }
+  function abreEm(d) { // horário do dia, ou null se for domingo ou data fechada
+    var dia = new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.fuso, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+    return FECHADO.indexOf(dia) >= 0 ? null : HORARIOS[agora(d).dia];
+  }
   function status(d) {
-    var a = agora(d), h = HORARIOS[a.dia];
+    var a = agora(d), h = abreEm(d);
     if (h && a.min >= min(h[0]) && a.min < min(h[1])) return { aberto: true, texto: "Aberto agora, até as " + hora(h[1]) };
     if (h && a.min < min(h[0])) return { aberto: false, texto: "Abre hoje às " + hora(h[0]) };
-    for (var i = 1; i <= 7; i++) { var n = (a.dia + i) % 7; if (HORARIOS[n]) return { aberto: false, texto: "Fechado agora, abre " + (i === 1 ? "amanhã" : DIAS[n]) + " às " + hora(HORARIOS[n][0]) }; }
+    for (var i = 1; i <= 7; i++) { var n = (a.dia + i) % 7, hn = abreEm(new Date(d.getTime() + i * 864e5)); if (hn) return { aberto: false, texto: "Fechado agora, abre " + (i === 1 ? "amanhã" : DIAS[n]) + " às " + hora(hn[0]) }; }
     return { aberto: false, texto: "Fechado agora" };
   }
   window.florisaStatus = status;
@@ -1976,7 +1982,7 @@ Array.prototype.forEach.call(document.querySelectorAll("img[data-orig]"), functi
 var LOJA_CFG = {
   whatsapp: "5547988172977",
   endereco: "R. Bernardo Dornbusch, 2433 · Vila Lalau",
-  retirada: "Seg a sex 7h30–18h · sáb 7h30–12h",
+  retirada: "Seg a sex 7h30–18h · sáb 8h–12h",
   parcelasMax: 3,
   pixChave: "florisa@floresflorisa.com.br"
 };
